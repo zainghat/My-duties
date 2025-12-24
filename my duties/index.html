@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجباتي - تطبيق تنظيم الدراسة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-left: 15px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-left: 15px;
+            background-color: #e8f4fc;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .alarm-container, .schedule-container {
+            margin-bottom: 20px;
+        }
+
+        .alarm-item, .subject-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        .alarm-time {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .alarm-label, .subject-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .alarm-actions, .subject-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .alarm-actions button, .subject-actions button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-add {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-add i {
+            margin-left: 8px;
+        }
+
+        .challenges-container {
+            grid-column: 1 / -1;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .challenge-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .challenge-card.math {
+            border-top-color: #e74c3c;
+        }
+
+        .challenge-card.physics {
+            border-top-color: #3498db;
+        }
+
+        .challenge-card.arabic {
+            border-top-color: #27ae60;
+        }
+
+        .challenge-card.english {
+            border-top-color: #f39c12;
+        }
+
+        .challenge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .challenge-card.math .challenge-icon {
+            color: #e74c3c;
+        }
+
+        .challenge-card.physics .challenge-icon {
+            color: #3498db;
+        }
+
+        .challenge-card.arabic .challenge-icon {
+            color: #27ae60;
+        }
+
+        .challenge-card.english .challenge-icon {
+            color: #f39c12;
+        }
+
+        .challenge-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .challenge-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success-color);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .challenge-question {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option {
+            padding: 12px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .option.wrong {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .result-message {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            flex: 1;
+            margin: 0 10px 20px;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-tasks logo-icon"></i>
+                <h1>واجباتي</h1>
+            </div>
+            <p class="subtitle">تطبيق متكامل لتنظيم الدراسة من خلال المنبهات وجدولة المواد وتحديات تعليمية تفاعلية في الفيزياء والرياضيات واللغة العربية والإنجليزية</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="subjects-count">4</div>
+                <div class="stat-label">مواد دراسية</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="alarms-count">3</div>
+                <div class="stat-label">منبهات نشطة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="challenges-count">0</div>
+                <div class="stat-label">تحدي مكتمل</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="progress-percent">0%</div>
+                <div class="stat-label">معدل الإنجاز</div>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-bell card-icon"></i>
+                    <h2 class="card-title">منبهات الدراسة</h2>
+                </div>
+                <div class="alarm-container" id="alarms-list">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+                <button class="btn-add" id="add-alarm-btn">
+                    <i class="fas fa-plus"></i> إضافة منبه جديد
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-calendar-alt card-icon"></i>
+                    <h2 class="card-title">جدولة المواد</h2>
+                </div>
+                <div class="schedule-container" id="subjects-list">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+                <button class="btn-add" id="add-subject-btn">
+                    <i class="fas fa-plus"></i> إضافة مادة جديدة
+                </button>
+            </div>
+
+            <div class="card challenges-container">
+                <div class="card-header">
+                    <i class="fas fa-trophy card-icon"></i>
+                    <h2 class="card-title">التحديات التعليمية</h2>
+                </div>
+                <p>اختبر معرفتك في المواد المختلفة من خلال التحديات التعليمية التفاعلية (15 سؤال لكل مادة)</p>
+                
+                <div class="challenges-grid" id="challenges-list">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- نماذج الإضافة -->
+        <div class="modal" id="alarm-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>إضافة منبه جديد</h2>
+                    <span class="close-modal" id="close-alarm-modal">&times;</span>
+                </div>
+                <form id="alarm-form">
+                    <div class="form-group">
+                        <label for="alarm-name">اسم المنبه</label>
+                        <input type="text" id="alarm-name" placeholder="مذاكرة الفيزياء" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alarm-time">وقت التنبيه</label>
+                        <input type="time" id="alarm-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alarm-repeat">التكرار</label>
+                        <select id="alarm-repeat">
+                            <option value="daily">يومي</option>
+                            <option value="weekdays">أيام الأسبوع</option>
+                            <option value="weekly">أسبوعي</option>
+                            <option value="once">مرة واحدة</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">حفظ المنبه</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="subject-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>إضافة مادة جديدة</h2>
+                    <span class="close-modal" id="close-subject-modal">&times;</span>
+                </div>
+                <form id="subject-form">
+                    <div class="form-group">
+                        <label for="subject-name">اسم المادة</label>
+                        <input type="text" id="subject-name" placeholder="الفيزياء" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-day">اليوم</label>
+                        <select id="subject-day">
+                            <option value="saturday">السبت</option>
+                            <option value="sunday">الأحد</option>
+                            <option value="monday">الاثنين</option>
+                            <option value="tuesday">الثلاثاء</option>
+                            <option value="wednesday">الأربعاء</option>
+                            <option value="thursday">الخميس</option>
+                            <option value="friday">الجمعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-time">الوقت</label>
+                        <input type="time" id="subject-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-duration">المدة (ساعات)</label>
+                        <input type="number" id="subject-duration" min="0.5" max="5" step="0.5" value="1" required>
+                    </div>
+                    <button type="submit" class="btn-submit">حفظ المادة</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- نموذج التحدي التعليمي -->
+        <div class="modal" id="challenge-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="challenge-modal-title">تحدي الرياضيات</h2>
+                    <span class="close-modal" id="close-challenge-modal">&times;</span>
+                </div>
+                <div id="challenge-content">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>تطبيق واجباتي &copy; 2023 - جميع الحقوق محفوظة لـ <strong>زين العابدين علي</strong></p>
+            <p>صمم لمساعدة الطلاب على تنظيم دراستهم وتحقيق النجاح</p>
+        </footer>
+    </div>
+
+    <script>
+        // البيانات الأولية للتطبيق
+        const initialData = {
+            alarms: [
+                { id: 1, name: "مذاكرة الفيزياء", time: "08:00", repeat: "daily" },
+                { id: 2, name: "مراجعة الرياضيات", time: "14:30", repeat: "weekdays" },
+                { id: 3, name: "قراءة عربية", time: "18:00", repeat: "daily" }
+            ],
+            subjects: [
+                { id: 1, name: "الرياضيات", day: "saturday", time: "08:00", duration: 2 },
+                { id: 2, name: "الفيزياء", day: "sunday", time: "10:00", duration: 1.5 },
+                { id: 3, name: "اللغة العربية", day: "monday", time: "14:00", duration: 1 },
+                { id: 4, name: "اللغة الإنجليزية", day: "tuesday", time: "16:00", duration: 1.5 }
+            ],
+            challenges: [
+                { id: 1, title: "الرياضيات", icon: "fas fa-calculator", subject: "math", completed: 0, total: 15, color: "#e74c3c" },
+                { id: 2, title: "الفيزياء", icon: "fas fa-atom", subject: "physics", completed: 0, total: 15, color: "#3498db" },
+                { id: 3, title: "اللغة العربية", icon: "fas fa-book-open", subject: "arabic", completed: 0, total: 15, color: "#27ae60" },
+                { id: 4, title: "اللغة الإنجليزية", icon: "fas fa-language", subject: "english", completed: 0, total: 15, color: "#f39c12" }
+            ]
+        };
+
+        // إنشاء 15 سؤال لكل مادة
+        const questions = {
+            math: [
+                { question: "ما هو ناتج ٥ × ٧؟", options: ["٣٥", "٤٢", "٣٠", "٢٨"], correct: 0 },
+                { question: "ما هو ناتج ١٥ + ٢٣؟", options: ["٣٨", "٣٧", "٣٦", "٣٩"], correct: 0 },
+                { question: "ما هو ناتج ٤٥ ÷ ٩؟", options: ["٥", "٦", "٧", "٨"], correct: 0 },
+                { question: "ما هو ناتج ١٢ × ٨؟", options: ["٩٦", "٨٤", "١٠٨", "١٠٠"], correct: 0 },
+                { question: "ما هو ناتج ٧٨ - ٣٤؟", options: ["٤٤", "٤٥", "٤٣", "٤٢"], correct: 0 },
+                { question: "ما هو محيط المربع الذي طول ضلعه ٥ سم؟", options: ["٢٠ سم", "٢٥ سم", "١٠ سم", "١٥ سم"], correct: 0 },
+                { question: "ما مساحة المستطيل الذي طوله ٨ سم وعرضه ٦ سم؟", options: ["٤٨ سم²", "٢٨ سم²", "١٤ سم²", "٢٤ سم²"], correct: 0 },
+                { question: "ما هو ناتج ٣⁴؟", options: ["٨١", "٢٧", "١٢", "٦٤"], correct: 0 },
+                { question: "ما هو حل المعادلة: ٢س + ٥ = ١٥؟", options: ["س = ٥", "س = ١٠", "س = ٧", "س = ٦"], correct: 0 },
+                { question: "ما هو جيب الزاوية ٣٠°؟", options: ["٠.٥", "٠.٨٦٦", "٠.٧٠٧", "١"], correct: 0 },
+                { question: "ما محيط الدائرة التي نصف قطرها ٧ سم؟ (π ≈ ٢٢/٧)", options: ["٤٤ سم", "٢٢ سم", "١٤ سم", "٢٨ سم"], correct: 0 },
+                { question: "ما هو ٢٥٪ من ٢٠٠؟", options: ["٥٠", "٤٠", "٦٠", "٨٠"], correct: 0 },
+                { question: "ما هو العامل المشترك الأكبر للعددين ٢٤ و ٣٦؟", options: ["١٢", "٦", "٨", "١٨"], correct: 0 },
+                { question: "ما هو قانون مساحة المثلث؟", options: ["١/٢ × القاعدة × الارتفاع", "القاعدة × الارتفاع", "٢ × القاعدة × الارتفاع", "١/٣ × القاعدة × الارتفاع"], correct: 0 },
+                { question: "ما هو عدد أضلاع المخمس؟", options: ["٥", "٦", "٧", "٨"], correct: 0 }
+            ],
+            physics: [
+                { question: "ما هي وحدة قياس القوة في النظام الدولي؟", options: ["نيوتن", "جول", "واط", "باسكال"], correct: 0 },
+                { question: "ما قانون نيوتن الأول؟", options: ["قانون القصور الذاتي", "قانون الجذب العام", "قانون الحركة", "قانون الفعل ورد الفعل"], correct: 0 },
+                { question: "ما سرعة الضوء في الفراغ؟", options: ["٣٠٠,٠٠٠ كم/ث", "١٥٠,٠٠٠ كم/ث", "٤٥٠,٠٠٠ كم/ث", "٦٠٠,٠٠٠ كم/ث"], correct: 0 },
+                { question: "ما وحدة قياس الشحنة الكهربائية؟", options: ["كولوم", "أمبير", "فولت", "أوم"], correct: 0 },
+                { question: "ما قانون أوم؟", options: ["الجهد = التيار × المقاومة", "القدرة = الجهد × التيار", "الشغل = القوة × المسافة", "الطاقة = الكتلة × (سرعة الضوء)²"], correct: 0 },
+                { question: "ما نوع الطاقة في البطارية؟", options: ["كيميائية", "حركية", "حرارية", "ضوئية"], correct: 0 },
+                { question: "ما وحدة قياس القدرة؟", options: ["واط", "جول", "نيوتن", "كولوم"], correct: 0 },
+                { question: "ما قانون حفظ الطاقة؟", options: ["الطاقة لا تفنى ولا تستحدث", "لكل فعل رد فعل", "الجسم يبقى ساكنا", "السرعة ثابتة"], correct: 0 },
+                { question: "ما سرعة الصوت في الهواء؟", options: ["٣٤٠ م/ث", "٣٠٠ م/ث", "٤٠٠ م/ث", "٢٥٠ م/ث"], correct: 0 },
+                { question: "ما وحدة قياس الضغط؟", options: ["باسكال", "نيوتن", "جول", "واط"], correct: 0 },
+                { question: "ما هو نقطة غليان الماء عند الضغط الجوي العادي؟", options: ["١٠٠°م", "٠°م", "٥٠°م", "٢٠٠°م"], correct: 0 },
+                { question: "ما هو طول موجة الضوء الأحمر؟", options: ["٦٠٠-٧٠٠ نانومتر", "٤٠٠-٥٠٠ نانومتر", "٥٠٠-٦٠٠ نانومتر", "٣٠٠-٤٠٠ نانومتر"], correct: 0 },
+                { question: "ما هي الحالات الثلاث للمادة؟", options: ["صلبة، سائلة، غازية", "سائلة، غازية، بلازما", "صلبة، سائلة، بلازما", "صلبة، بلازما، غازية"], correct: 0 },
+                { question: "ما هي سرعة الصوت في الماء؟", options: ["١٥٠٠ م/ث", "٣٤٠ م/ث", "٥٠٠ م/ث", "١٠٠٠ م/ث"], correct: 0 },
+                { question: "ما هو العدد الذري؟", options: ["عدد البروتونات في النواة", "عدد النيوترونات في النواة", "عدد الإلكترونات في الذرة", "مجموع البروتونات والنيوترونات"], correct: 0 }
+            ],
+            arabic: [
+                { question: "ما جمع كلمة 'كتاب'؟", options: ["كتب", "كُتب", "كتابات", "مكتبة"], correct: 1 },
+                { question: "ما إعراب 'الطالب' في 'جاء الطالب'؟", options: ["فاعل", "مفعول به", "مبتدأ", "خبر"], correct: 0 },
+                { question: "ما ضد كلمة 'الصعود'؟", options: ["النزول", "الوقوف", "الجلوس", "الارتفاع"], correct: 0 },
+                { question: "ما نوع الهمزة في كلمة 'سأل'؟", options: ["همزة قطع", "همزة وصل", "همزة متوسطة", "همزة متطرفة"], correct: 0 },
+                { question: "ما جمع كلمة 'معلم'؟", options: ["معلمون", "معلمين", "معلمات", "معلمون/معلمين"], correct: 3 },
+                { question: "ما إعراب 'جميل' في 'الورد جميل'؟", options: ["خبر", "فاعل", "مفعول به", "حال"], correct: 0 },
+                { question: "ما نوع الجمع في كلمة 'رجال'؟", options: ["جمع تكسير", "جمع مذكر سالم", "جمع مؤنث سالم", "مفرد"], correct: 0 },
+                { question: "ما حرف الجر في 'ذهبت إلى المدرسة'؟", options: ["إلى", "ذهبت", "المدرسة", "لا يوجد"], correct: 0 },
+                { question: "ما نوع الكلمة 'يذهب'؟", options: ["فعل مضارع", "فعل ماض", "فعل أمر", "اسم"], correct: 0 },
+                { question: "ما ضد كلمة 'الليل'؟", options: ["النهار", "الظلام", "القمر", "النجوم"], correct: 0 },
+                { question: "ما جمع كلمة 'قلم'؟", options: ["أقلام", "قلوم", "قلام", "قلائم"], correct: 0 },
+                { question: "ما نوع الجملة 'السماء صافية'؟", options: ["جملة اسمية", "جملة فعلية", "جملة شرطية", "جملة استفهامية"], correct: 0 },
+                { question: "ما مفرد كلمة 'أطفال'؟", options: ["طفل", "طفلة", "طفول", "طفيل"], correct: 0 },
+                { question: "ما ضد كلمة 'الكرم'؟", options: ["البخل", "الشجاعة", "الصدق", "الأمانة"], correct: 0 },
+                { question: "ما جمع كلمة 'أستاذ'؟", options: ["أساتذة", "أساتذون", "أساتذين", "أساتذات"], correct: 0 }
+            ],
+            english: [
+                { question: "What is the past tense of 'go'?", options: ["went", "goed", "gone", "goes"], correct: 0 },
+                { question: "Which is correct: 'I ___ to school every day.'", options: ["go", "goes", "going", "went"], correct: 0 },
+                { question: "What is the plural of 'child'?", options: ["children", "childs", "childes", "child"], correct: 0 },
+                { question: "Which is a pronoun?", options: ["he", "run", "beautiful", "quickly"], correct: 0 },
+                { question: "What is the opposite of 'hot'?", options: ["cold", "warm", "heat", "fire"], correct: 0 },
+                { question: "Which sentence is in present continuous?", options: ["I am studying", "I study", "I studied", "I will study"], correct: 0 },
+                { question: "What is the comparative form of 'big'?", options: ["bigger", "more big", "biggest", "most big"], correct: 0 },
+                { question: "Which is an irregular verb?", options: ["eat", "walk", "play", "study"], correct: 0 },
+                { question: "What is the past participle of 'write'?", options: ["written", "wrote", "writed", "writing"], correct: 0 },
+                { question: "Which is a preposition?", options: ["in", "run", "beautiful", "quickly"], correct: 0 },
+                { question: "What is the future tense of 'I eat'?", options: ["I will eat", "I ate", "I am eating", "I have eaten"], correct: 0 },
+                { question: "What is the plural of 'mouse' (animal)?", options: ["mice", "mouses", "mouse", "mices"], correct: 0 },
+                { question: "Which is an adjective?", options: ["beautiful", "run", "quickly", "and"], correct: 0 },
+                { question: "What is the negative form of 'I have a car'?", options: ["I don't have a car", "I have not a car", "I no have car", "I haven't car"], correct: 0 },
+                { question: "Which is correct: 'There ___ many books on the table.'", options: ["are", "is", "am", "be"], correct: 0 }
+            ]
+        };
+
+        // الحالة الحالية للتطبيق
+        let state = JSON.parse(JSON.stringify(initialData));
+        let currentChallenge = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // عناصر DOM
+        const alarmsList = document.getElementById('alarms-list');
+        const subjectsList = document.getElementById('subjects-list');
+        const challengesList = document.getElementById('challenges-list');
+        const alarmModal = document.getElementById('alarm-modal');
+        const subjectModal = document.getElementById('subject-modal');
+        const challengeModal = document.getElementById('challenge-modal');
+        const addAlarmBtn = document.getElementById('add-alarm-btn');
+        const addSubjectBtn = document.getElementById('add-subject-btn');
+        const closeAlarmModal = document.getElementById('close-alarm-modal');
+        const closeSubjectModal = document.getElementById('close-subject-modal');
+        const closeChallengeModal = document.getElementById('close-challenge-modal');
+        const alarmForm = document.getElementById('alarm-form');
+        const subjectForm = document.getElementById('subject-form');
+        const challengeContent = document.getElementById('challenge-content');
+        const challengeModalTitle = document.getElementById('challenge-modal-title');
+
+        // تهيئة العرض
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAlarms();
+            renderSubjects();
+            renderChallenges();
+            setupEventListeners();
+        });
+
+        // عرض المنبهات
+        function renderAlarms() {
+            alarmsList.innerHTML = '';
+            state.alarms.forEach(alarm => {
+                const alarmItem = document.createElement('div');
+                alarmItem.className = 'alarm-item';
+                
+                const repeatText = {
+                    'daily': 'يومي',
+                    'weekdays': 'أيام الأسبوع',
+                    'weekly': 'أسبوعي',
+                    'once': 'مرة واحدة'
+                }[alarm.repeat];
+                
+                alarmItem.innerHTML = `
+                    <div>
+                        <div class="alarm-time">${alarm.time}</div>
+                        <div class="alarm-label">${alarm.name}</div>
+                        <div style="color: #7f8c8d; font-size: 0.9rem;">${repeatText}</div>
+                    </div>
+                    <div class="alarm-actions">
+                        <button onclick="deleteAlarm(${alarm.id})">حذف</button>
+                    </div>
+                `;
+                alarmsList.appendChild(alarmItem);
+            });
+        }
+
+        // عرض المواد
+        function renderSubjects() {
+            subjectsList.innerHTML = '';
+            state.subjects.forEach(subject => {
+                const subjectItem = document.createElement('div');
+                subjectItem.className = 'subject-item';
+                
+                const dayArabic = getDayArabic(subject.day);
+                
+                subjectItem.innerHTML = `
+                    <div>
+                        <div class="subject-name">${subject.name}</div>
+                        <div>${dayArabic} - ${subject.time} - ${subject.duration} ساعة</div>
+                    </div>
+                    <div class="subject-actions">
+                        <button onclick="deleteSubject(${subject.id})">حذف</button>
+                    </div>
+                `;
+                subjectsList.appendChild(subjectItem);
+            });
+        }
+
+        // عرض التحديات
+        function renderChallenges() {
+            challengesList.innerHTML = '';
+            state.challenges.forEach(challenge => {
+                const progressPercent = (challenge.completed / challenge.total) * 100;
+                const challengeCard = document.createElement('div');
+                challengeCard.className = `challenge-card ${challenge.subject}`;
+                challengeCard.innerHTML = `
+                    <i class="${challenge.icon} challenge-icon"></i>
+                    <h3 class="challenge-title">${challenge.title}</h3>
+                    <p>${challenge.completed} من ${challenge.total} سؤال مكتمل</p>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                        </div>
+                    </div>
+                    <div class="challenge-stats">
+                        <span>${challenge.completed}/${challenge.total}</span>
+                        <span>${Math.round(progressPercent)}%</span>
+                    </div>
+                `;
+                challengeCard.addEventListener('click', () => startChallenge(challenge.subject));
+                challengesList.appendChild(challengeCard);
+            });
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            addAlarmBtn.addEventListener('click', () => alarmModal.style.display = 'flex');
+            addSubjectBtn.addEventListener('click', () => subjectModal.style.display = 'flex');
+            
+            closeAlarmModal.addEventListener('click', () => alarmModal.style.display = 'none');
+            closeSubjectModal.addEventListener('click', () => subjectModal.style.display = 'none');
+            closeChallengeModal.addEventListener('click', () => challengeModal.style.display = 'none');
+            
+            window.addEventListener('click', (e) => {
+                if (e.target === alarmModal) alarmModal.style.display = 'none';
+                if (e.target === subjectModal) subjectModal.style.display = 'none';
+                if (e.target === challengeModal) challengeModal.style.display = 'none';
+            });
+            
+            alarmForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('alarm-name').value;
+                const time = document.getElementById('alarm-time').value;
+                const repeat = document.getElementById('alarm-repeat').value;
+                
+                const newAlarm = {
+                    id: state.alarms.length + 1,
+                    name,
+                    time,
+                    repeat
+                };
+                
+                state.alarms.push(newAlarm);
+                renderAlarms();
+                document.getElementById('alarms-count').textContent = state.alarms.length;
+                alarmModal.style.display = 'none';
+                alarmForm.reset();
+                
+                alert('تم إضافة المنبه');
+            });
+            
+            subjectForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('subject-name').value;
+                const day = document.getElementById('subject-day').value;
+                const time = document.getElementById('subject-time').value;
+                const duration = document.getElementById('subject-duration').value;
+                
+                const newSubject = {
+                    id: state.subjects.length + 1,
+                    name,
+                    day,
+                    time,
+                    duration: parseFloat(duration)
+                };
+                
+                state.subjects.push(newSubject);
+                renderSubjects();
+                document.getElementById('subjects-count').textContent = state.subjects.length;
+                subjectModal.style.display = 'none';
+                subjectForm.reset();
+                
+                alert('تم إضافة المادة');
+            });
+        }
+
+        // بدء التحدي التعليمي
+        function startChallenge(subject) {
+            currentChallenge = subject;
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            const challengeTitles = {
+                math: "تحدي الرياضيات - 15 سؤال",
+                physics: "تحدي الفيزياء - 15 سؤال",
+                arabic: "تحدي اللغة العربية - 15 سؤال",
+                english: "تحدي اللغة الإنجليزية - 15 سؤال"
+            };
+            
+            challengeModalTitle.textContent = challengeTitles[subject];
+            showQuestion();
+            challengeModal.style.display = 'flex';
+        }
+
+        // عرض سؤال التحدي
+        function showQuestion() {
+            const questionsList = questions[currentChallenge];
+            if (currentQuestionIndex >= questionsList.length) {
+                showChallengeResult();
+                return;
+            }
+            
+            const question = questionsList[currentQuestionIndex];
+            challengeContent.innerHTML = `
+                <div class="challenge-question">
+                    <p>${question.question}</p>
+                </div>
+                <div class="options">
+                    ${question.options.map((option, index) => `
+                        <div class="option" onclick="checkAnswer(${index})">${String.fromCharCode(1633 + index)}. ${option}</div>
+                    `).join('')}
+                </div>
+                <div style="margin-top: 20px;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${((currentQuestionIndex) / questionsList.length) * 100}%"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 5px;">${currentQuestionIndex + 1} / ${questionsList.length}</div>
+                </div>
+            `;
+        }
+
+        // التحقق من الإجابة
+        function checkAnswer(selectedIndex) {
+            const questionsList = questions[currentChallenge];
+            const question = questionsList[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                showQuestion();
+            }, 1000);
+        }
+
+        // عرض نتيجة التحدي
+        function showChallengeResult() {
+            const questionsList = questions[currentChallenge];
+            const percentage = (score / questionsList.length) * 100;
+            
+            challengeContent.innerHTML = `
+                <div class="result-message ${percentage >= 70 ? 'success' : ''}">
+                    <h3>نتيجة التحدي</h3>
+                    <p>${score} من ${questionsList.length}</p>
+                    <p>النسبة: ${Math.round(percentage)}%</p>
+                </div>
+                <button class="btn-submit" onclick="restartChallenge()" style="margin-top: 20px;">حاول مرة أخرى</button>
+                <button class="btn-submit" onclick="closeChallengeModal.click()" style="margin-top: 10px; background-color: #7f8c8d;">العودة</button>
+            `;
+            
+            const challengeIndex = state.challenges.findIndex(c => c.subject === currentChallenge);
+            if (challengeIndex !== -1 && percentage >= 70) {
+                state.challenges[challengeIndex].completed += 1;
+                renderChallenges();
+                
+                const totalCompleted = state.challenges.reduce((sum, challenge) => sum + challenge.completed, 0);
+                document.getElementById('challenges-count').textContent = totalCompleted;
+                
+                const totalPossible = state.challenges.reduce((sum, challenge) => sum + challenge.total, 0);
+                const overallPercentage = Math.round((totalCompleted / totalPossible) * 100);
+                document.getElementById('progress-percent').textContent = overallPercentage + '%';
+            }
+        }
+
+        // إعادة التحدي
+        function restartChallenge() {
+            currentQuestionIndex = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        // وظائف المساعدة
+        function getDayArabic(day) {
+            const daysMap = {
+                saturday: "السبت",
+                sunday: "الأحد",
+                monday: "الاثنين",
+                tuesday: "الثلاثاء",
+                wednesday: "الأربعاء",
+                thursday: "الخميس",
+                friday: "الجمعة"
+            };
+            return daysMap[day] || day;
+        }
+
+        function deleteAlarm(id) {
+            if (confirm('حذف المنبه؟')) {
+                state.alarms = state.alarms.filter(alarm => alarm.id !== id);
+                renderAlarms();
+                document.getElementById('alarms-count').textContent = state.alarms.length;
+                alert('تم الحذف');
+            }
+        }
+
+        function deleteSubject(id) {
+            if (confirm('حذف المادة؟')) {
+                state.subjects = state.subjects.filter(subject => subject.id !== id);
+                renderSubjects();
+                document.getElementById('subjects-count').textContent = state.subjects.length;
+                alert('تم الحذف');
+            }
+        }
+
+        // جعل الوظائف متاحة في النطاق العام
+        window.deleteAlarm = deleteAlarm;
+        window.deleteSubject = deleteSubject;
+        window.startChallenge = startChallenge;
+        window.checkAnswer = checkAnswer;
+        window.restartChallenge = restartChallenge;
+    </script>
+</body>
+</html>
